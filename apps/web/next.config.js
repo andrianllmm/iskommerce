@@ -9,7 +9,8 @@ const apiUrl = apiUrlString ? new URL(apiUrlString) : null;
 
 const nextConfig = {
   allowedDevOrigins: ['http://localhost:3000'],
-  output: 'standalone',
+  // Standalone is for Docker; Vercel ignores it, and its build adapter breaks it on Next 16.3
+  output: process.env.VERCEL ? undefined : 'standalone',
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
 
   images: {

@@ -22,7 +22,8 @@
     "S3_SECRET_ACCESS_KEY",
     "S3_PUBLIC_URL",
     "EMAIL_FROM",
-    "RESEND_API_KEY"
+    "RESEND_API_KEY",
+    "VERCEL"
   ],
   "globalDependencies": ["**/.env.*local"],
   "tasks": {
