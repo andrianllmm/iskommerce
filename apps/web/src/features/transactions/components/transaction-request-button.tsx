@@ -30,10 +30,11 @@ export function TransactionRequestButton({
   const searchParams = useSearchParams();
   const currentPath = getCurrentPathWithSearch(pathname, searchParams);
 
-  const { data: transactions, isLoading } = useListingTransactions(listing.id, [
-    TransactionStatus.PENDING,
-    TransactionStatus.ACCEPTED,
-  ]);
+  const { data: transactions, isLoading } = useListingTransactions(
+    listing.id,
+    [TransactionStatus.PENDING, TransactionStatus.ACCEPTED],
+    { enabled: !!user },
+  );
 
   const activeTransaction = transactions?.find((t) => t.buyerId === user?.id);
 
