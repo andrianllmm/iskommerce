@@ -5,10 +5,11 @@ import { type TransactionStatus } from '@repo/api';
 export function useListingTransactions(
   listingId: string,
   status?: TransactionStatus | TransactionStatus[],
+  options: { enabled?: boolean } = {},
 ) {
   return useQuery({
     queryKey: ['listing-transactions', listingId, status],
     queryFn: () => getListingTransactions(listingId, status),
-    enabled: !!listingId,
+    enabled: !!listingId && (options.enabled ?? true),
   });
 }
